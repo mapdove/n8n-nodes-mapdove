@@ -1,0 +1,38 @@
+# Publishes n8n-nodes-mapdove to npm with a provenance statement when a version tag (e.g. 0.1.0) is pushed.
+#
+# n8n requires community nodes submitted for verification to be published from GitHub Actions with npm provenance.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm provenance (OIDC)
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - name: Release
+        # `n8n-node release` in GitHub Actions: lint, build, then npm publish with a provenance statement.
+        # OIDC trusted publishing when NPM_TOKEN is unset; the token is needed for the very first version (a trusted
+        # publisher can only be added once the package exists on npm).
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          pnpm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

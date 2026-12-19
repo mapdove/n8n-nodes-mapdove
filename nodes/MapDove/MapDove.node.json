@@ -1,0 +1,21 @@
+{
+	"node": "n8n-nodes-mapdove.mapDove",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Analytics",
+		"Data & Storage"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/mapdove/n8n-nodes-mapdove#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/mapdove/n8n-nodes-mapdove#readme"
+			}
+		]
+	}
+}

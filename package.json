@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-mapdove",
+  "version": "0.1.0",
+  "description": "n8n nodes for MapDove location intelligence: site checks, places, markets, exports and a trigger for MapDove events",
+  "license": "MIT",
+  "homepage": "https://mapdove.com",
+  "keywords": [
+    "n8n-community-node-package",
+    "mapdove",
+    "location intelligence",
+    "site selection"
+  ],
+  "author": {
+    "name": "MapDove",
+    "email": "support@mapdove.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mapdove/n8n-nodes-mapdove.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/test/*.test.mjs",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/MapDoveApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/MapDove/MapDove.node.js",
+      "dist/nodes/MapDoveTrigger/MapDoveTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.57.4",
+    "@types/node": "22",
+    "eslint": "9.29.0",
+    "n8n-workflow": "2.16.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
