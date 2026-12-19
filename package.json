@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-mapdove",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes for MapDove location intelligence: site checks, places, markets, exports and a trigger for MapDove events",
   "license": "MIT",
   "homepage": "https://mapdove.com",
